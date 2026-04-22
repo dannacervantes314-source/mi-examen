@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EXAMEN</title>
+<meta charset="UTF-8">
+</head>
+
+<body>
+
+<table width="100%" height="15%" bgcolor="#663300" border="1">
+<tr>
+
+<!-- RELOJ -->
+<td width="25%" align="center">
+<h3>⏰ Hora</h3>
+<div id="reloj" style="font-size:24px; font-weight:bold;"></div>
+</td>
+
+<!-- INTRO -->
+<td width="50%" align="center">
+<h2> EXAMEN </h2>
+<p style="width:80%;">
+</p>
+</td>
+<!-- CLIMA -->
+<td width="25%" align="center">
+<h3>🌦️ Clima en Reynosa</h3>
+<div id="clima" style="font-size:20px; font-weight:bold;">Cargando...</div>
+</td>
+
+</tr>
+</table>
+
+<script>
+// RELOJ
+function actualizarHora() {
+  var ahora = new Date();
+  var h = ahora.getHours();
+  var m = ahora.getMinutes();
+  var s = ahora.getSeconds();
+
+  m = (m < 10 ? "0" : "") + m;
+  s = (s < 10 ? "0" : "") + s;
+
+  document.getElementById("reloj").innerHTML = h + ":" + m + ":" + s;
+}
+setInterval(actualizarHora, 1000);
+actualizarHora();
+
+// CLIMA REAL
+fetch("https://api.open-meteo.com/v1/forecast?latitude=26.08&longitude=-98.28&current_weather=true")
+.then(response => response.json())
+.then(data => {
+  let temp = data.current_weather.temperature;
+  let viento = data.current_weather.windspeed;
+
+  document.getElementById("clima").innerHTML =
+    temp + "°C 🌡️<br>Viento: " + viento + " km/h";
+})
+.catch(() => {
+  document.getElementById("clima").innerHTML = "No se pudo cargar el clima";
+});
+</script>
+
+</body>
+</html>
